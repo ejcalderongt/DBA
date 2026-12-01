@@ -1,3 +1,12 @@
+--#GT01122026: bandera para gestionar impresion de fardo/umbas para mhs en cambio ubicacion parcial o explosion.
+
+IF COL_LENGTH(N'dbo.bodega', N'permitir_imprimir_pres_o_umbas') IS NULL
+BEGIN
+    ALTER TABLE dbo.bodega
+        ADD permitir_imprimir_pres_o_umbas BIT NULL;
+END;
+GO
+
 -- #CKFK20261117_BODEGA_VALIDAR_FECHA_TAREA_DOCUMENTO
 ALTER TABLE dbo.bodega
 ADD validar_fecha_tarea_vrs_documento bit NOT NULL DEFAULT (0);
