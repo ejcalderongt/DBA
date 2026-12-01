@@ -1,3 +1,8 @@
+-- #CKFK20261117_BODEGA_VALIDAR_FECHA_TAREA_DOCUMENTO
+ALTER TABLE dbo.bodega
+ADD validar_fecha_tarea_vrs_documento bit NOT NULL DEFAULT (0);
+GO
+
 -- #CKFK20261114 se agregó campo nuevo en bodega para poder abrir recepciones nuevas
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
