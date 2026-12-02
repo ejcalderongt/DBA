@@ -1,3 +1,27 @@
+--#GT01122026: bandera para gestionar impresion de fardo/umbas para mhs en cambio ubicacion parcial o explosion.
+
+IF COL_LENGTH(N'dbo.bodega', N'permitir_imprimir_pres_o_umbas') IS NULL
+BEGIN
+    ALTER TABLE dbo.bodega
+        ADD permitir_imprimir_pres_o_umbas BIT NULL;
+END;
+GO
+
+-- #CKFK20261117_BODEGA_VALIDAR_FECHA_TAREA_DOCUMENTO
+ALTER TABLE dbo.bodega
+ADD validar_fecha_tarea_vrs_documento bit NOT NULL DEFAULT (0);
+GO
+
+-- #CKFK20261114 se agregó campo nuevo en bodega para poder abrir recepciones nuevas
+SET XACT_ABORT ON;
+BEGIN TRANSACTION;
+IF COL_LENGTH('dbo.bodega','permitir_abrir_recepcion_enviada') IS NULL
+BEGIN
+    ALTER TABLE dbo.bodega ADD permitir_abrir_recepcion_enviada bit NOT NULL
+        CONSTRAINT DF_bodega_permitir_abrir_recepcion_enviada DEFAULT(0) WITH VALUES;
+END;
+COMMIT;
+
 --#CKFK20260915 Agregué campos nuevos a bodega para parametrizar tiempo de inactividad y recordar el usuario 
 IF COL_LENGTH('dbo.bodega', 'tiempo_inactividad_hh_minutos') IS NULL
 BEGIN
