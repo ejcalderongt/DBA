@@ -1,3 +1,10 @@
+-- #CKFK20261210_AUTOLOGIN_BODEGA
+IF COL_LENGTH(N'dbo.bodega', N'permitir_autologin_servidor') IS NULL
+BEGIN
+    ALTER TABLE dbo.bodega ADD permitir_autologin_servidor bit NOT NULL
+        CONSTRAINT DF_bodega_permitir_autologin_servidor DEFAULT (0) WITH VALUES;
+END
+
 --#GT01122026: bandera para gestionar impresion de fardo/umbas para mhs en cambio ubicacion parcial o explosion.
 
 IF COL_LENGTH(N'dbo.bodega', N'permitir_imprimir_pres_o_umbas') IS NULL
